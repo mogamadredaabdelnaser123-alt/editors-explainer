@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pro-Max Video Editors Explainer (1080p 30fps)</title>
+  <style>
+    @font-face {
+      font-family: 'CairoLocal';
+      src: url('../pro_max_assets/fonts/Cairo.ttf') format('truetype');
+      font-weight: 200 900;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'SpaceLocal';
+      src: url('../pro_max_assets/fonts/SpaceGrotesk.ttf') format('truetype');
+      font-weight: 300 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'MonoLocal';
+      src: url('../pro_max_assets/fonts/JetBrainsMono.ttf') format('truetype');
+      font-weight: 400 800;
+      font-display: block;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #070912;
+      font-family: 'CairoLocal', 'SpaceLocal', sans-serif;
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #070912;
+    }
+
+    /* Background & VFX Canvas */
+    #bgCanvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 1;
+    }
+
+    /* Camera rig wraps hero visual stage so whip-pans, zoom-punches & shakes affect only the stage, keeping HUD + captions razor sharp */
+    #cameraRig {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 10;
+      transform-origin: 960px 490px;
+      will-change: transform, filter;
+    }
+
+    #sceneCanvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 11;
+    }
+
+    #domStage {
+      position: absolute;
+      top: 96px;
+      left: 96px;
+      right: 96px;
+      height: 740px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* Top HUD Bar (Safe Zone) */
+    #topHud {
+      position: absolute;
+      top: 28px;
+      left: 72px;
+      right: 72px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      z-index: 40;
+      padding: 0 22px;
+      background: rgba(11, 15, 29, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .rec-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #FF3366;
+      box-shadow: 0 0 14px #FF3366;
+    }
+    .hud-chapter {
+      font-family: 'SpaceLocal', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #F8FAFC;
+    }
+    .hud-tier-pill {
+      font-family: 'MonoLocal', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.16);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      color: #00F5D4;
+      letter-spacing: 0.8px;
+    }
+
+    .hud-progress-wrap {
+      flex: 1;
+      margin: 0 28px;
+      display: grid;
+      grid-template-columns: 14fr 20fr 20fr 20fr 20fr 20fr 12fr 10fr;
+      gap: 6px;
+      height: 8px;
+    }
+    .hud-seg {
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hud-seg-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      border-radius: 999px;
+      background: #00F5D4;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hud-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+    }
+    .hud-eq span {
+      display: block;
+      width: 4px;
+      border-radius: 2px;
+      background: #00F5D4;
+      height: 6px;
+    }
+    .hud-time {
+      font-family: 'MonoLocal', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #CBD5E1;
+      letter-spacing: 0.5px;
+    }
+
+    /* Kinetic Caption Dock (Bottom Safe Zone - Zero Overlap) */
+    #captionDock {
+      position: absolute;
+      bottom: 46px;
+      left: 140px;
+      right: 140px;
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+    #captionPill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 16px;
+      padding: 18px 36px;
+      border-radius: 26px;
+      background: rgba(8, 11, 22, 0.86);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      direction: rtl;
+      text-align: center;
+      max-width: 1580px;
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+
+    .cap-word {
+      display: inline-block;
+      font-family: 'CairoLocal', 'SpaceLocal', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: rgba(226, 232, 240, 0.45);
+      padding: 2px 6px;
+      border-radius: 10px;
+      transform-origin: center bottom;
+      letter-spacing: 0;
+    }
+    .cap-word.ltr {
+      font-family: 'SpaceLocal', 'CairoLocal', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: -0.4px;
+    }
+    .cap-word.spoken {
+      color: #F8FAFC;
+    }
+    .cap-word.active {
+      color: #060913;
+      background: var(--accent, #00F5D4);
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 26px var(--accentGlow, rgba(0, 245, 212, 0.55));
+      padding: 2px 14px;
+    }
+
+    /* Transition Flash / Whip-Pan Overlay */
+    #fxOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <filter id="motionBlurX" x="-20%" y="-10%" width="140%" height="120%">
+          <feGaussianBlur id="blurXVal" in="SourceGraphic" stdDeviation="0,0" />
+        </filter>
+      </defs>
+    </svg>
+
+    <canvas id="bgCanvas" width="1920" height="1080"></canvas>
+
+    <div id="cameraRig">
+      <canvas id="sceneCanvas" width="1920" height="1080"></canvas>
+      <div id="domStage"></div>
+    </div>
+
+    <div id="topHud">
+      <div class="hud-left">
+        <div class="rec-dot" id="hudDot"></div>
+        <div class="hud-chapter" id="hudChapter">01 // HOOK &amp; TIERS</div>
+        <div class="hud-tier-pill" id="hudBadge">OVERVIEW</div>
+      </div>
+      <div class="hud-progress-wrap" id="hudProgress">
+        <div class="hud-seg"><div class="hud-seg-fill" data-s="0"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" data-s="1"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" data-s="2"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" data-s="3"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" data-s="4"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" data-s="5"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" data-s="6"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" data-s="7"></div></div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-eq" id="hudEq">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hud-time" id="hudTime">00:00.0 / 02:16.0</div>
+      </div>
+    </div>
+
+    <div id="captionDock">
+      <div id="captionPill"></div>
+    </div>
+
+    <canvas id="fxOverlay" width="1920" height="1080"></canvas>
+  </div>
+
+  <script src="./scenes_1_to_4.js"></script>
+  <script src="./scenes_5_to_8.js"></script>
+  <script src="./engine.js"></script>
+</body>
+</html>
