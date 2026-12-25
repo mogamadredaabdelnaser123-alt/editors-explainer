@@ -596,11 +596,11 @@
 
 <div id="preview-ui">
   <button id="play-btn">Play / Pause</button>
-  <span id="time-readout">0.00s / 22.00s</span>
+  <span id="time-readout">0.00s / 136.00s</span>
 </div>
 
 <script>
-const DURATION = 22.0;
+const DURATION = 136.0;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeOutBack = (t) => {
@@ -626,154 +626,157 @@ window.renderAtTime = function(t) {
   const cam = document.getElementById('camera');
   let camScale = 1, camX = 0, camY = 0;
 
-  // ==================== SCENE 1: HOOK (0.0 - 3.5s) ====================
-  if (t < 3.5) {
+  // ==================== SCENE 1: HOOK (0.0 - 18.0s) ====================
+  if (t < 18.0) {
     showOnly('scene-1');
     const partA = document.getElementById('s1-partA');
     const partB = document.getElementById('s1-partB');
 
-    if (t < 1.4) {
+    if (t < 8.0) {
       partA.style.display = 'block';
       partB.style.display = 'none';
-      // Fast snap zoom at start
-      const z = clamp(t / 0.35);
+      // Fast snap zoom at start, then subtle float
+      const z = clamp(t / 0.45);
       camScale = lerp(1.18, 1.0, easeOutCubic(z));
-      const pStick = easeOutBack(clamp(t / 0.32));
-      document.getElementById('s1-stick').style.transform = `translateY(${lerp(90, 0, pStick)}px) scale(${clamp(pStick, 0.5, 1.05)})`;
-      const pSign = easeOutBack(clamp((t - 0.1) / 0.32));
+      const pStick = easeOutBack(clamp(t / 0.40));
+      const idleBob = t > 0.5 ? Math.sin((t - 0.5) * 2.5) * 6 : 0;
+      document.getElementById('s1-stick').style.transform = `translateY(${lerp(90, 0, pStick) + idleBob}px) scale(${clamp(pStick, 0.5, 1.05)})`;
+      const pSign = easeOutBack(clamp((t - 0.15) / 0.40));
       document.getElementById('s1-sign').style.transform = `scale(${clamp(pSign, 0, 1.05)})`;
     } else {
       partA.style.display = 'none';
       partB.style.display = 'block';
       camScale = 1.0;
-      const dt = t - 1.4;
-      const c1 = easeOutBack(clamp(dt / 0.28));
-      const c2 = easeOutBack(clamp((dt - 0.30) / 0.28));
-      const c3 = easeOutBack(clamp((dt - 0.60) / 0.28));
+      const dt = t - 8.0; // 0..10.0s
+      const c1 = easeOutBack(clamp(dt / 0.35));
+      const c2 = easeOutBack(clamp((dt - 2.0) / 0.35));
+      const c3 = easeOutBack(clamp((dt - 4.0) / 0.35));
       document.getElementById('tier-col-1').style.transform = `translateY(${lerp(140, 0, c1)}px) scale(${clamp(c1, 0, 1.03)})`;
       document.getElementById('tier-col-2').style.transform = `translateY(${lerp(140, 0, c2)}px) scale(${clamp(c2, 0, 1.03)})`;
       document.getElementById('tier-col-3').style.transform = `translateY(${lerp(140, 0, c3)}px) scale(${clamp(c3, 0, 1.03)})`;
     }
   }
-  // ==================== SCENE 2: EASY TIER (3.5 - 7.5s) ====================
-  else if (t < 7.5) {
+  // ==================== SCENE 2: EASY TIER (18.0 - 44.0s) ====================
+  else if (t < 44.0) {
     showOnly('scene-2');
-    const dt = t - 3.5; // 0..4.0
-    // Whip pan from 0 to -1920 between dt=2.0 and dt=2.25
-    const panP = easeInOutCubic(clamp((dt - 2.0) / 0.25));
+    const dt = t - 18.0; // 0..26.0s
+    // Whip pan from 0 to -1920 between dt=13.0 (31.0s) and dt=13.5 (31.5s)
+    const panP = easeInOutCubic(clamp((dt - 13.0) / 0.5));
     const panX = lerp(0, -1920, panP);
     document.getElementById('s2-pan-track').style.transform = `translateX(${panX}px)`;
 
-    // Shotcut wobble
-    const wob = Math.sin(dt * 14) * 3.5 * (dt < 2.1 ? 1 : 0);
+    // Shotcut wobble throughout its beat
+    const wob = Math.sin(dt * 8) * 3.0 * (dt < 13.2 ? 1 : 0);
     document.getElementById('shotcut-card').style.transform = `rotate(${wob}deg)`;
 
-    // 3/10 stamp at dt=1.0
-    const s1 = easeOutBack(clamp((dt - 1.0) / 0.22));
+    // 3/10 stamp at dt=8.0 (26.0s)
+    const s1 = easeOutBack(clamp((dt - 8.0) / 0.28));
     document.getElementById('stamp-shotcut').style.transform = `rotate(-10deg) scale(${clamp(s1, 0, 1.15)})`;
 
     // KineMaster sparkles pulse
     const sp = document.querySelectorAll('#km-sparkles .sparkle');
     sp.forEach((el, idx) => {
-      const s = 0.75 + 0.35 * Math.sin(dt * 8 + idx * 1.5);
+      const s = 0.75 + 0.35 * Math.sin(dt * 5 + idx * 1.5);
       el.style.transformBox = 'fill-box';
       el.style.transformOrigin = 'center';
-      el.style.transform = `scale(${s}) rotate(${dt * 45}deg)`;
+      el.style.transform = `scale(${s}) rotate(${dt * 30}deg)`;
     });
 
-    // 4/10 stamp at dt=3.0
-    const s2 = easeOutBack(clamp((dt - 3.0) / 0.22));
+    // 4/10 stamp at dt=21.0 (39.0s)
+    const s2 = easeOutBack(clamp((dt - 21.0) / 0.28));
     document.getElementById('stamp-kinemaster').style.transform = `rotate(8deg) scale(${clamp(s2, 0, 1.15)})`;
   }
-  // ==================== SCENE 3: MEDIUM TIER (7.5 - 12.0s) ====================
-  else if (t < 12.0) {
+  // ==================== SCENE 3: MEDIUM TIER (44.0 - 74.0s) ====================
+  else if (t < 74.0) {
     showOnly('scene-3');
-    const dt = t - 7.5; // 0..4.5
+    const dt = t - 44.0; // 0..30.0s
     const inshotEl = document.getElementById('s3-inshot');
     const capcutEl = document.getElementById('s3-capcut');
 
-    if (dt < 1.9) {
+    if (dt < 13.0) {
       inshotEl.style.display = 'block';
       capcutEl.style.display = 'none';
-      const pCard = easeOutBack(clamp(dt / 0.28));
+      const pCard = easeOutBack(clamp(dt / 0.35));
       document.getElementById('inshot-card').style.transform = `scale(${clamp(pCard, 0, 1.04)})`;
-      const pFree = easeOutBack(clamp((dt - 0.6) / 0.24));
+      const pFree = easeOutBack(clamp((dt - 6.0) / 0.30));
       document.getElementById('inshot-free-badge').style.transform = `rotate(6deg) scale(${clamp(pFree, 0, 1.1)})`;
     } else {
-      // Hard cut to CapCut
+      // Hard cut to CapCut at 57.0s
       inshotEl.style.display = 'none';
       capcutEl.style.display = 'block';
-      const cdt = dt - 1.9; // 0..2.6
-      const pCard = easeOutBack(clamp(cdt / 0.22));
+      const cdt = dt - 13.0; // 0..17.0s
+      const pCard = easeOutBack(clamp(cdt / 0.30));
       document.getElementById('capcut-card').style.transform = `scale(${clamp(pCard, 0, 1.03)})`;
-      const pBub = easeOutBack(clamp((cdt - 0.35) / 0.24));
+      const pBub = easeOutBack(clamp((cdt - 4.0) / 0.30));
       document.getElementById('capcut-bubble').style.transform = `scale(${clamp(pBub, 0, 1.05)})`;
-      const pStamp = easeOutBack(clamp((cdt - 1.25) / 0.22));
+      const pStamp = easeOutBack(clamp((cdt - 11.0) / 0.28));
       document.getElementById('stamp-capcut').style.transform = `rotate(-6deg) scale(${clamp(pStamp, 0, 1.12)})`;
     }
   }
-  // ==================== SCENE 4: HARD TIER (12.0 - 16.5s) ====================
-  else if (t < 16.5) {
+  // ==================== SCENE 4: HARD TIER (74.0 - 106.0s) ====================
+  else if (t < 106.0) {
     showOnly('scene-4');
-    const dt = t - 12.0; // 0..4.5
+    const dt = t - 74.0; // 0..32.0s
     const nodeEl = document.getElementById('s4-node');
     const prEl = document.getElementById('s4-premiere');
 
-    if (dt < 2.2) {
+    if (dt < 16.0) {
       nodeEl.style.display = 'block';
       prEl.style.display = 'none';
-      // Heavy boulder drop (0..0.38s)
-      const dropP = clamp(dt / 0.38);
+      // Heavy boulder drop (0..0.48s)
+      const dropP = clamp(dt / 0.48);
       const y = lerp(-750, 0, dropP * dropP);
       document.getElementById('node-card').style.transform = `translateY(${y}px)`;
-      // Camera shake on impact (0.38..0.68s)
-      if (dt >= 0.38 && dt < 0.68) {
-        const decay = 1 - (dt - 0.38) / 0.30;
+      // Camera shake on impact (0.48..0.88s)
+      if (dt >= 0.48 && dt < 0.88) {
+        const decay = 1 - (dt - 0.48) / 0.40;
         camY = Math.sin(dt * 80) * 18 * decay;
       }
-      document.getElementById('boulder-dust').style.opacity = dt >= 0.38 ? clamp(1 - (dt - 0.38) / 0.8) : 0;
-      const pStamp = easeOutBack(clamp((dt - 1.1) / 0.24));
+      document.getElementById('boulder-dust').style.opacity = dt >= 0.48 ? clamp(1 - (dt - 0.48) / 1.5) : 0;
+      const pStamp = easeOutBack(clamp((dt - 10.0) / 0.30));
       document.getElementById('stamp-node').style.transform = `rotate(7deg) scale(${clamp(pStamp, 0, 1.1)})`;
     } else {
+      // Cut to Adobe Premiere at 90.0s
       nodeEl.style.display = 'none';
       prEl.style.display = 'block';
-      const pdt = dt - 2.2;
-      const pCard = easeOutBack(clamp(pdt / 0.25));
+      const pdt = dt - 16.0; // 0..16.0s
+      const pCard = easeOutBack(clamp(pdt / 0.32));
       document.getElementById('premiere-card').style.transform = `scale(${clamp(pCard, 0, 1.03)})`;
-      const pStamp = easeOutBack(clamp((pdt - 1.05) / 0.22));
+      const pStamp = easeOutBack(clamp((pdt - 10.0) / 0.28));
       document.getElementById('stamp-premiere').style.transform = `rotate(-7deg) scale(${clamp(pStamp, 0, 1.12)})`;
     }
   }
-  // ==================== SCENE 5: CLIMAX & OUTRO (16.5 - 22.0s) ====================
+  // ==================== SCENE 5: CLIMAX & OUTRO (106.0 - 136.0s) ====================
   else {
     showOnly('scene-5');
-    const dt = t - 16.5; // 0..5.5
+    const dt = t - 106.0; // 0..30.0s
     const climaxEl = document.getElementById('s5-climax');
     const outroEl = document.getElementById('s5-outro');
 
-    if (dt < 3.1) {
+    if (dt < 18.0) {
       climaxEl.style.display = 'block';
       outroEl.style.display = 'none';
-      const pAlight = easeOutBack(clamp(dt / 0.25));
+      const pAlight = easeOutBack(clamp(dt / 0.32));
       document.getElementById('alight-card').style.transform = `scale(${clamp(pAlight, 0, 1.03)})`;
-      const pStamp = easeOutBack(clamp((dt - 0.85) / 0.22));
+      const pStamp = easeOutBack(clamp((dt - 6.0) / 0.28));
       document.getElementById('stamp-alight').style.transform = `rotate(-6deg) scale(${clamp(pStamp, 0, 1.12)})`;
 
-      // #1 Crown over Laptop/PC reveal at dt=1.45s
-      const pCrownWrap = easeOutBack(clamp((dt - 1.45) / 0.30));
+      // #1 Crown over Laptop/PC reveal at dt=10.0s (116.0s)
+      const pCrownWrap = easeOutBack(clamp((dt - 10.0) / 0.38));
       document.getElementById('crown-pc-wrap').style.transform = `translateY(${lerp(100, 0, pCrownWrap)}px) scale(${clamp(pCrownWrap, 0, 1.04)})`;
-      const pCrown = easeOutBack(clamp((dt - 1.75) / 0.25));
+      const pCrown = easeOutBack(clamp((dt - 11.2) / 0.32));
       document.getElementById('gold-crown').style.transform = `translateY(${lerp(-40, 0, pCrown)}px) scale(${clamp(pCrown, 0, 1.1)})`;
     } else {
+      // Clean Subscribe & Like card (124.0s - 136.0s)
       climaxEl.style.display = 'none';
       outroEl.style.display = 'block';
-      const odt = dt - 3.1; // 0..2.4
-      const pOut = easeOutBack(clamp(odt / 0.28));
+      const odt = dt - 18.0; // 0..12.0s
+      const pOut = easeOutBack(clamp(odt / 0.35));
       document.getElementById('outro-card').style.transform = `scale(${clamp(pOut, 0, 1.02)})`;
       // Pulse Subscribe & Like buttons
-      const pulse = 1 + 0.05 * Math.sin(odt * 8);
+      const pulse = 1 + 0.05 * Math.sin(odt * 5);
       document.getElementById('btn-subscribe').style.transform = `scale(${pulse})`;
-      document.getElementById('btn-like').style.transform = `scale(${1 + 0.05 * Math.sin(odt * 8 + 1.5)})`;
+      document.getElementById('btn-like').style.transform = `scale(${1 + 0.05 * Math.sin(odt * 5 + 1.5)})`;
     }
   }
 
