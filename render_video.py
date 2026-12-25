@@ -43,7 +43,7 @@ def gen_sfx_wav(path):
             env = math.exp(-7.0 * p)
             buf[start + i] += amp * env * math.sin(2 * math.pi * f * (i / SR))
 
-    def add_whoosh(t0, dur=0.24, amp=0.22):
+    def add_whoosh(t0, dur=0.26, amp=0.24):
         start = int(t0 * SR)
         count = int(dur * SR)
         seed = 12345
@@ -67,30 +67,68 @@ def gen_sfx_wav(path):
             val = sum(math.sin(2 * math.pi * f * (i / SR)) for f in freqs) / len(freqs)
             buf[start + i] += amp * env * val
 
-    # 136.0s Phrase-beat SFX
-    add_whoosh(0.0, 0.35, 0.25)        # Hook snap zoom
-    add_pop(8.0, 480)                  # Tier 1 Easy
-    add_pop(10.0, 560)                 # Tier 2 Medium
-    add_pop(12.0, 640)                 # Tier 3 Hard
-    add_whoosh(18.0, 0.25, 0.22)       # Easy Tier intro
-    add_thud(26.0, 130, 0.20, 0.45)    # Shotcut 3/10 stamp
-    add_whoosh(31.0, 0.42, 0.30)       # Whip pan to KineMaster
-    add_chime(39.0, (659.25, 880.0), 0.35, 0.22)  # KineMaster sparkles
-    add_thud(39.0, 140, 0.18, 0.40)    # KineMaster 4/10 stamp
-    add_pop(44.0, 540)                 # Medium Tier / InShot
-    add_pop(50.0, 680)                 # InShot 100% Free badge
-    add_pop(57.0, 520)                 # CapCut hard cut
-    add_pop(61.0, 620)                 # "تم في الكومنتات" speech bubble
-    add_thud(68.0, 125, 0.20, 0.48)    # CapCut 8.5/10 stamp
-    add_thud(74.48, 75, 0.38, 0.70)    # Node Video heavy boulder impact
-    add_thud(84.0, 115, 0.20, 0.45)    # Node Video 6/10 stamp
-    add_whoosh(90.0, 0.24, 0.22)       # Cut to Adobe Premiere
-    add_thud(100.0, 125, 0.20, 0.48)   # Premiere 8/10 stamp
-    add_whoosh(106.0, 0.30, 0.25)      # Alight Motion neon entry
-    add_thud(112.0, 130, 0.20, 0.50)   # Alight Motion 9/10 stamp
-    add_pop(116.0, 580)                # PC/Laptop card reveal
-    add_chime(117.2, (523.25, 659.25, 783.99, 1046.5), 0.75, 0.30)  # #1 Crown fanfare
-    add_pop(124.0, 620)                # Outro Subscribe & Like
+    # Seg 1: Intro & 3 Tiers (0.0 - 16.0s)
+    add_whoosh(0.0, 0.35, 0.25)
+    add_pop(1.4, 540)          # "بص يا معلم"
+    add_whoosh(6.4, 0.45, 0.22)
+    add_pop(7.0, 480)          # Tier 1 Easy
+    add_pop(9.0, 560)          # Tier 2 Medium
+    add_pop(11.0, 640)         # Tier 3 Hard
+    add_whoosh(15.3, 0.45, 0.24)
+
+    # Seg 2: Shotcut (16.0 - 30.0s)
+    add_pop(18.5, 500)         # Light
+    add_pop(21.0, 440)         # Just Okay
+    add_pop(23.5, 380)         # Not Recommended
+    add_thud(26.0, 125, 0.22, 0.50)   # 3/10 stamp
+    add_whoosh(29.4, 0.45, 0.28)      # Whip pan to KineMaster
+
+    # Seg 3: KineMaster (30.0 - 44.0s)
+    add_chime(32.2, (659.25, 880.0), 0.30, 0.20)  # Filters
+    add_pop(34.8, 600)         # Effects
+    add_pop(37.2, 640)         # Fast edit
+    add_thud(39.8, 135, 0.20, 0.45)   # 4/10 stamp
+    add_whoosh(43.4, 0.45, 0.24)
+
+    # Seg 4: InShot (44.0 - 60.0s)
+    add_pop(47.0, 580)         # Fast
+    add_pop(49.5, 720)         # 100% Free
+    add_pop(52.8, 520)         # Except 5-6 effects
+    add_whoosh(59.4, 0.35, 0.25)
+
+    # Seg 5: CapCut (60.0 - 78.0s)
+    add_pop(61.5, 560)         # #7
+    add_pop(63.8, 620)         # "تم في الكومنتات"
+    add_pop(65.5, 540)         # Modded
+    add_pop(68.2, 600)         # AI Auto-Cut
+    add_pop(69.8, 640)         # AI Captions
+    add_pop(71.4, 680)         # Smart Remove BG
+    add_thud(73.5, 125, 0.22, 0.52)   # 8.5/10 stamp
+    add_whoosh(77.4, 0.45, 0.26)
+
+    # Seg 6: Node Video (78.0 - 94.0s)
+    add_thud(78.45, 72, 0.40, 0.72)   # Heavy boulder impact
+    add_pop(81.5, 360)         # Heavy
+    add_pop(84.5, 340)         # Slow
+    add_thud(88.5, 115, 0.22, 0.48)   # 6/10 stamp
+    add_whoosh(93.4, 0.45, 0.24)
+
+    # Seg 7: Adobe Premiere (94.0 - 109.0s)
+    add_pop(97.5, 520)         # Pro / Giants
+    add_pop(100.8, 580)        # Full Power
+    add_thud(104.2, 125, 0.22, 0.50)  # 8/10 stamp
+    add_whoosh(108.4, 0.45, 0.28)
+
+    # Seg 8: Alight Motion (109.0 - 122.0s)
+    add_pop(111.8, 620)        # Strong Mobile Edit
+    add_pop(114.5, 680)        # Neon Motion
+    add_thud(117.2, 130, 0.22, 0.52)  # 9/10 stamp
+    add_whoosh(121.4, 0.45, 0.26)
+
+    # Seg 9: #1 PC Crown + Subscribe & Like Outro (122.0 - 136.0s)
+    add_chime(122.8, (523.25, 659.25, 783.99, 1046.5), 0.75, 0.30)
+    add_whoosh(128.4, 0.45, 0.24)
+    add_pop(129.1, 620)
 
     with wave.open(path, "w") as wf:
         wf.setnchannels(1)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
-<title>Best Video Editors — Stick-Figure SaaS Explainer (1920x1080)</title>
+<title>Best Video Editors — Stick-Figure SaaS Explainer (136s)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -22,7 +22,6 @@
     overflow: hidden;
     background: #F8FAFC;
   }
-  /* Subtle SaaS dot grid */
   .bg-grid {
     position: absolute;
     inset: -120px;
@@ -31,7 +30,6 @@
     opacity: 0.65;
     pointer-events: none;
   }
-  /* Subtle SaaS purple ambient aura */
   .bg-aura {
     position: absolute;
     width: 900px;
@@ -46,20 +44,18 @@
     transform-origin: 960px 540px;
     will-change: transform;
   }
-  .scene {
+  .seg {
     position: absolute;
     inset: 0;
     display: none;
   }
-  .scene.active {
+  .seg.active {
     display: block;
   }
-
-  /* SaaS Cards */
   .saas-card {
     position: absolute;
     background: #FFFFFF;
-    border: 4px solid #0F172A;
+    border: 4.5px solid #0F172A;
     border-radius: 28px;
     box-shadow: 12px 12px 0px #0F172A;
     padding: 36px 44px;
@@ -75,7 +71,8 @@
     box-shadow: 6px 6px 0px #0F172A;
     font-size: 28px;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
   }
   .tier-dot {
     width: 18px;
@@ -91,42 +88,37 @@
     padding: 18px 36px;
     border-radius: 20px;
     border: 5px solid #0F172A;
-    font-size: 64px;
+    font-size: 62px;
     font-weight: 900;
     box-shadow: 10px 10px 0px #0F172A;
     letter-spacing: -1px;
     transform-origin: center center;
+    white-space: nowrap;
+  }
+  .callout-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 18px;
+    border: 3.5px solid #0F172A;
+    box-shadow: 6px 6px 0px #0F172A;
+    font-size: 30px;
+    font-weight: 800;
+    white-space: nowrap;
   }
   .ar {
     direction: rtl;
     unicode-bidi: isolate;
   }
-
-  /* Top progress bar */
-  #progress-track {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 8px;
-    background: rgba(15, 23, 42, 0.08);
-    z-index: 100;
-  }
-  #progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #7C3AED, #EC4899);
-  }
-
-  /* Speech Bubble */
   .speech-bubble {
     position: absolute;
     background: #FFFFFF;
     border: 4.5px solid #0F172A;
     border-radius: 28px;
-    padding: 22px 38px;
+    padding: 20px 36px;
     box-shadow: 8px 8px 0px #7C3AED;
-    font-size: 46px;
+    font-size: 44px;
     font-weight: 900;
     color: #0F172A;
     white-space: nowrap;
@@ -154,8 +146,20 @@
     border-top: 20px solid #FFFFFF;
     z-index: 1;
   }
-
-  /* Interactive preview controls (hidden when ?render=1) */
+  #progress-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: rgba(15, 23, 42, 0.08);
+    z-index: 100;
+  }
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7C3AED, #EC4899);
+  }
   #preview-ui {
     position: fixed;
     bottom: 22px;
@@ -185,403 +189,362 @@
 <div id="stage-wrap">
   <div class="bg-grid" id="bg-grid"></div>
   <div class="bg-aura" style="top: -250px; right: -200px;"></div>
-  <div class="bg-aura" style="bottom: -300px; left: -200px; background: radial-gradient(circle, rgba(168,85,247,0.09) 0%, rgba(168,85,247,0) 70%);"></div>
+  <div class="bg-aura" style="bottom: -300px; left: -200px;"></div>
 
   <div id="camera">
-    <!-- ==================== SCENE 1: HOOK (0.0s - 3.5s) ==================== -->
-    <div id="scene-1" class="scene">
-      <!-- Part A: Stick figure points to Best Video Editors sign (0.0s - 1.4s) -->
+    <!-- ==================== SEG 1: INTRO & 3 TIERS (0.0 - 16.0s) ==================== -->
+    <div id="seg-1" class="seg">
       <div id="s1-partA" style="position:absolute; inset:0;">
-        <div id="s1-sign" class="saas-card" style="left: 660px; top: 220px; width: 1060px; height: 500px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:24px; background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);">
+        <div id="s1-sign" class="saas-card" style="left: 650px; top: 230px; width: 1080px; height: 500px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:24px; background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);">
           <div class="saas-pill" style="background:#7C3AED; color:#FFFFFF; font-size:26px;">
-            <span>🎬</span>
-            <span>YOUTUBE • 2026 GUIDE</span>
+            <span>🎬</span><span>YOUTUBE • 2026 GUIDE</span>
           </div>
-          <div style="font-size: 86px; font-weight: 900; line-height: 1.05; text-align:center; color:#0F172A;">
-            Best Video Editors
-          </div>
-          <div class="ar" style="font-size: 64px; font-weight: 900; color:#7C3AED; text-align:center;">
-            أفضل برامج المونتاج
-          </div>
+          <div style="font-size: 86px; font-weight: 900; line-height: 1.05; text-align:center;">Best Video Editors</div>
+          <div class="ar" style="font-size: 62px; font-weight: 900; color:#7C3AED; text-align:center;">أفضل برامج المونتاج</div>
         </div>
-        <!-- Stick figure pointing -->
-        <svg id="s1-stick" viewBox="0 0 420 560" style="position:absolute; left: 170px; top: 270px; width: 420px; height: 560px; overflow:visible;">
-          <!-- Shadow -->
+        <div id="s1-bubble" class="speech-bubble ar" style="left: 220px; top: 150px;">بص يا معلم 👋</div>
+        <svg id="s1-stick" viewBox="0 0 420 560" style="position:absolute; left: 170px; top: 290px; width: 420px; height: 560px; overflow:visible;">
           <ellipse cx="180" cy="520" rx="95" ry="16" fill="rgba(15,23,42,0.12)" />
-          <!-- Legs -->
           <path d="M180 330 L130 510 M180 330 L235 510" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <!-- Torso -->
           <path d="M180 185 L180 335" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <!-- Left Arm (hip) -->
-          <path d="M180 220 L115 275 L155 320" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <!-- Right Arm (pointing to sign) -->
-          <path id="s1-arm" d="M180 215 L335 165 L400 155" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <!-- Head -->
+          <path id="s1-wave-arm" d="M180 220 L110 155" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <path d="M180 215 L335 165 L400 155" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           <circle cx="180" cy="120" r="56" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
-          <!-- Eyes & Smile -->
           <circle cx="166" cy="112" r="6" fill="#0F172A"/>
           <circle cx="202" cy="112" r="6" fill="#0F172A"/>
-          <path d="M164 138 Q186 154 206 135" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path d="M164 138 Q186 156 206 135" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
         </svg>
       </div>
 
-      <!-- Part B: Flash 3 Tier Columns (1.4s - 3.5s) -->
       <div id="s1-partB" style="position:absolute; inset:0; display:none;">
-        <div style="position:absolute; top: 80px; width:100%; text-align:center;">
-          <div class="saas-pill" style="font-size:34px; background:#0F172A; color:#FFFFFF;">
-            <span>3 TIERS • 3 مستويات</span>
-          </div>
+        <div style="position:absolute; top: 75px; width:100%; text-align:center;">
+          <div class="saas-pill" style="font-size:34px; background:#0F172A; color:#FFFFFF;">3 TIERS • 3 مستويات</div>
         </div>
-        <!-- Col 1: Easy -->
-        <div id="tier-col-1" class="saas-card" style="left: 140px; top: 210px; width: 490px; height: 690px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:#ECFDF5;">
+        <div id="tier-col-1" class="saas-card" style="left: 140px; top: 200px; width: 490px; height: 700px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:#ECFDF5;">
           <div style="width:92px; height:92px; border-radius:22px; background:#10B981; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; font-size:48px; font-weight:900; color:#fff; box-shadow:6px 6px 0 #0F172A;">1</div>
           <div style="text-align:center;">
             <div style="font-size:66px; font-weight:900;">EASY</div>
-            <div class="ar" style="font-size:52px; font-weight:900; color:#059669;">المستوى السهل</div>
+            <div class="ar" style="font-size:50px; font-weight:900; color:#059669;">المستوى السهل</div>
           </div>
-          <div style="font-size:28px; font-weight:700; color:#334155; text-align:center;">Shotcut • KineMaster</div>
+          <div class="callout-chip" style="background:#FFFFFF;">🪶 Shotcut • KineMaster</div>
         </div>
-        <!-- Col 2: Medium -->
-        <div id="tier-col-2" class="saas-card" style="left: 715px; top: 210px; width: 490px; height: 690px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:#F5F3FF;">
+        <div id="tier-col-2" class="saas-card" style="left: 715px; top: 200px; width: 490px; height: 700px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:#F5F3FF;">
           <div style="width:92px; height:92px; border-radius:22px; background:#7C3AED; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; font-size:48px; font-weight:900; color:#fff; box-shadow:6px 6px 0 #0F172A;">2</div>
           <div style="text-align:center;">
             <div style="font-size:66px; font-weight:900;">MEDIUM</div>
-            <div class="ar" style="font-size:52px; font-weight:900; color:#7C3AED;">المستوى المتوسط</div>
+            <div class="ar" style="font-size:50px; font-weight:900; color:#7C3AED;">المستوى المتوسط</div>
           </div>
-          <div style="font-size:28px; font-weight:700; color:#334155; text-align:center;">InShot • CapCut</div>
+          <div class="callout-chip" style="background:#FFFFFF;">⚡ InShot • CapCut</div>
         </div>
-        <!-- Col 3: Hard -->
-        <div id="tier-col-3" class="saas-card" style="left: 1290px; top: 210px; width: 490px; height: 690px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:#FEF2F2;">
+        <div id="tier-col-3" class="saas-card" style="left: 1290px; top: 200px; width: 490px; height: 700px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:#FEF2F2;">
           <div style="width:92px; height:92px; border-radius:22px; background:#EF4444; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; font-size:48px; font-weight:900; color:#fff; box-shadow:6px 6px 0 #0F172A;">3</div>
           <div style="text-align:center;">
             <div style="font-size:66px; font-weight:900;">HARD</div>
-            <div class="ar" style="font-size:52px; font-weight:900; color:#DC2626;">المستوى الصعب</div>
+            <div class="ar" style="font-size:50px; font-weight:900; color:#DC2626;">المستوى الصعب</div>
           </div>
-          <div style="font-size:28px; font-weight:700; color:#334155; text-align:center;">Node • Premiere • Alight</div>
+          <div class="callout-chip" style="background:#FFFFFF;">🪨 Node • Premiere • Alight</div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== SCENE 2: EASY TIER (3.5s - 7.5s) ==================== -->
-    <div id="scene-2" class="scene">
+    <!-- ==================== SEG 2: SHOTCUT (16.0 - 30.0s) ==================== -->
+    <div id="seg-2" class="seg">
       <div class="saas-pill" style="position:absolute; left: 90px; top: 70px; background:#ECFDF5;">
         <span class="tier-dot" style="background:#10B981;"></span>
-        <span>EASY TIER</span>
-        <span class="ar" style="color:#059669;">• المستوى السهل</span>
+        <span>EASY TIER</span><span class="ar" style="color:#059669;">• المستوى السهل</span>
       </div>
 
-      <!-- Horizontal Whip-Pan Track (3840px wide) -->
-      <div id="s2-pan-track" style="position:absolute; inset:0; width: 3840px; height: 1080px;">
-        <!-- Panel 1: Shotcut (x: 0..1920) -->
-        <div style="position:absolute; left:0; top:0; width:1920px; height:1080px;">
-          <!-- Skeptical Stick Figure -->
-          <svg viewBox="0 0 400 540" style="position:absolute; left: 190px; top: 290px; width: 400px; height: 540px; overflow:visible;">
-            <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
-            <path d="M190 310 L150 490 M190 310 L235 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-            <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-            <!-- Hand on hip -->
-            <path d="M190 215 L120 265 L165 305" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Hand on chin (skeptical) -->
-            <path d="M190 215 L255 210 L215 155" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
-            <!-- Skeptical raised brow & flat mouth -->
-            <path d="M162 88 L182 94 M198 92 L222 82" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="174" cy="106" r="5" fill="#0F172A"/>
-            <circle cx="210" cy="106" r="5" fill="#0F172A"/>
-            <path d="M172 134 L210 130" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
-          </svg>
+      <svg id="s2-stick" viewBox="0 0 400 540" style="position:absolute; left: 170px; top: 300px; width: 400px; height: 540px; overflow:visible;">
+        <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
+        <path d="M190 310 L150 490 M190 310 L235 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 215 L120 265 L165 305" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M190 215 L255 210 L215 155" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
+        <path d="M162 88 L182 94 M198 92 L222 82" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="174" cy="106" r="5" fill="#0F172A"/>
+        <circle cx="210" cy="106" r="5" fill="#0F172A"/>
+        <path d="M172 134 L210 130" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+      </svg>
 
-          <!-- Shotcut Wobbling Card -->
-          <div id="shotcut-card" class="saas-card" style="left: 690px; top: 250px; width: 980px; height: 520px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 22px;">
-            <div style="width:110px; height:110px; border-radius:26px; background:#115E59; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:52px; font-weight:900;">SC</div>
-            <div style="font-size: 84px; font-weight: 900;">Shotcut</div>
-            <div class="ar" style="font-size: 38px; font-weight: 700; color:#475569;">واجهة قديمة شوية...</div>
-          </div>
-
-          <!-- 3/10 Stamp -->
-          <div id="stamp-shotcut" class="rating-stamp" style="left: 1440px; top: 185px; background:#FEE2E2; color:#DC2626; transform: rotate(-10deg) scale(0);">
-            3 / 10
-          </div>
-        </div>
-
-        <!-- Panel 2: KineMaster (x: 1920..3840) -->
-        <div style="position:absolute; left:1920px; top:0; width:1920px; height:1080px;">
-          <!-- Stick Figure with Sparkle Wand -->
-          <svg viewBox="0 0 420 540" style="position:absolute; left: 190px; top: 290px; width: 420px; height: 540px; overflow:visible;">
-            <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
-            <path d="M190 310 L145 490 M190 310 L240 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-            <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-            <path d="M190 215 L125 270" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-            <path d="M190 215 L310 165" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-            <!-- Wand -->
-            <line x1="310" y1="165" x2="365" y2="115" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
-            <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
-            <circle cx="174" cy="104" r="5" fill="#0F172A"/>
-            <circle cx="210" cy="104" r="5" fill="#0F172A"/>
-            <path d="M174 132 Q192 142 210 130" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
-          </svg>
-
-          <!-- KineMaster Card + Sparkles -->
-          <div id="kinemaster-card" class="saas-card" style="left: 690px; top: 250px; width: 980px; height: 520px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 22px; background: linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 100%);">
-            <div style="width:110px; height:110px; border-radius:26px; background:#EA580C; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:52px; font-weight:900;">K</div>
-            <div style="font-size: 84px; font-weight: 900;">KineMaster</div>
-            <div class="ar" style="font-size: 38px; font-weight: 700; color:#EA580C;">✨ فلاتر ومؤثرات جاهزة ✨</div>
-          </div>
-
-          <!-- Filter Sparkles SVG -->
-          <svg id="km-sparkles" viewBox="0 0 1200 700" style="position:absolute; left:580px; top:160px; width:1200px; height:700px; pointer-events:none;">
-            <path class="sparkle" d="M140 120 L152 152 L184 164 L152 176 L140 208 L128 176 L96 164 L128 152 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="4"/>
-            <path class="sparkle" d="M1060 90 L1074 128 L1112 142 L1074 156 L1060 194 L1046 156 L1008 142 L1046 128 Z" fill="#A855F7" stroke="#0F172A" stroke-width="4"/>
-            <path class="sparkle" d="M1090 480 L1102 510 L1132 522 L1102 534 L1090 564 L1078 534 L1048 522 L1078 510 Z" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
-            <path class="sparkle" d="M180 510 L190 536 L216 546 L190 556 L180 582 L170 556 L144 546 L170 536 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="4"/>
-          </svg>
-
-          <!-- 4/10 Stamp -->
-          <div id="stamp-kinemaster" class="rating-stamp" style="left: 1440px; top: 185px; background:#FEF3C7; color:#D97706; transform: rotate(8deg) scale(0);">
-            4 / 10
-          </div>
+      <div id="shotcut-card" class="saas-card" style="left: 640px; top: 210px; width: 1080px; height: 590px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 26px;">
+        <div style="width:110px; height:110px; border-radius:26px; background:#115E59; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:52px; font-weight:900;">SC</div>
+        <div style="font-size: 84px; font-weight: 900;">Shotcut</div>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;">
+          <div id="sc-chip-1" class="callout-chip ar" style="background:#ECFDF5; color:#065F46;">🪶 خفيف / Light</div>
+          <div id="sc-chip-2" class="callout-chip ar" style="background:#FEF3C7; color:#92400E;">😐 عادي / Just Okay</div>
+          <div id="sc-chip-3" class="callout-chip ar" style="background:#FEE2E2; color:#B91C1C;">❌ مش بنصح بيه</div>
         </div>
       </div>
+
+      <div id="stamp-shotcut" class="rating-stamp" style="left: 1470px; top: 150px; background:#FEE2E2; color:#DC2626; transform: rotate(-10deg) scale(0);">3 / 10</div>
     </div>
 
-    <!-- ==================== SCENE 3: MEDIUM TIER (7.5s - 12.0s) ==================== -->
-    <div id="scene-3" class="scene">
+    <!-- ==================== SEG 3: KINEMASTER (30.0 - 44.0s) ==================== -->
+    <div id="seg-3" class="seg">
+      <div class="saas-pill" style="position:absolute; left: 90px; top: 70px; background:#ECFDF5;">
+        <span class="tier-dot" style="background:#10B981;"></span>
+        <span>EASY TIER</span><span class="ar" style="color:#059669;">• المستوى السهل</span>
+      </div>
+
+      <svg id="s3-stick" viewBox="0 0 420 540" style="position:absolute; left: 170px; top: 300px; width: 420px; height: 540px; overflow:visible;">
+        <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
+        <path d="M190 310 L145 490 M190 310 L240 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 215 L125 270" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path id="km-wand-arm" d="M190 215 L310 165" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <line x1="310" y1="165" x2="365" y2="115" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
+        <circle cx="174" cy="104" r="5" fill="#0F172A"/>
+        <circle cx="210" cy="104" r="5" fill="#0F172A"/>
+        <path d="M174 132 Q192 142 210 130" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
+
+      <div id="kinemaster-card" class="saas-card" style="left: 640px; top: 210px; width: 1080px; height: 590px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 26px; background: linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 100%);">
+        <div style="width:110px; height:110px; border-radius:26px; background:#EA580C; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:52px; font-weight:900;">K</div>
+        <div style="font-size: 84px; font-weight: 900;">KineMaster</div>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;">
+          <div id="km-chip-1" class="callout-chip ar" style="background:#FFF7ED; color:#C2410C;">✨ فلاتر جاهزة</div>
+          <div id="km-chip-2" class="callout-chip ar" style="background:#F5F3FF; color:#6D28D9;">🎞️ مؤثرات وتنقلات</div>
+          <div id="km-chip-3" class="callout-chip ar" style="background:#ECFDF5; color:#047857;">⚡ تعديل سريع</div>
+        </div>
+      </div>
+
+      <svg id="km-sparkles" viewBox="0 0 1240 740" style="position:absolute; left:560px; top:140px; width:1240px; height:740px; pointer-events:none;">
+        <path class="sparkle" d="M120 120 L132 152 L164 164 L132 176 L120 208 L108 176 L76 164 L108 152 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="4"/>
+        <path class="sparkle" d="M1100 90 L1114 128 L1152 142 L1114 156 L1100 194 L1086 156 L1048 142 L1086 128 Z" fill="#A855F7" stroke="#0F172A" stroke-width="4"/>
+        <path class="sparkle" d="M1120 520 L1132 550 L1162 562 L1132 574 L1120 604 L1108 574 L1078 562 L1108 550 Z" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+        <path class="sparkle" d="M140 540 L150 566 L176 576 L150 586 L140 612 L130 586 L104 576 L130 566 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="4"/>
+      </svg>
+
+      <div id="stamp-kinemaster" class="rating-stamp" style="left: 1470px; top: 150px; background:#FEF3C7; color:#D97706; transform: rotate(8deg) scale(0);">4 / 10</div>
+    </div>
+
+    <!-- ==================== SEG 4: INSHOT (44.0 - 60.0s) ==================== -->
+    <div id="seg-4" class="seg">
       <div class="saas-pill" style="position:absolute; left: 90px; top: 70px; background:#F5F3FF;">
         <span class="tier-dot" style="background:#7C3AED;"></span>
-        <span>MEDIUM TIER</span>
-        <span class="ar" style="color:#7C3AED;">• المستوى المتوسط</span>
+        <span>MEDIUM TIER</span><span class="ar" style="color:#7C3AED;">• المستوى المتوسط</span>
       </div>
 
-      <!-- Part A: InShot (7.5s - 9.4s) -->
-      <div id="s3-inshot" style="position:absolute; inset:0;">
-        <svg viewBox="0 0 400 540" style="position:absolute; left: 190px; top: 290px; width: 400px; height: 540px; overflow:visible;">
-          <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
-          <path d="M190 310 L145 490 M190 310 L235 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 220 L125 265" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <!-- Thumbs up arm -->
-          <path d="M190 220 L285 200 L295 160" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
-          <circle cx="174" cy="104" r="5" fill="#0F172A"/>
-          <circle cx="210" cy="104" r="5" fill="#0F172A"/>
-          <path d="M170 130 Q192 148 214 128" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
-        </svg>
+      <svg id="s4-stick" viewBox="0 0 400 540" style="position:absolute; left: 170px; top: 300px; width: 400px; height: 540px; overflow:visible;">
+        <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
+        <path d="M190 310 L145 490 M190 310 L235 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 220 L125 265" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 220 L285 200 L295 160" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
+        <circle cx="174" cy="104" r="5" fill="#0F172A"/>
+        <circle cx="210" cy="104" r="5" fill="#0F172A"/>
+        <path d="M170 130 Q192 148 214 128" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
 
-        <div id="inshot-card" class="saas-card" style="left: 690px; top: 250px; width: 980px; height: 520px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 22px; background: linear-gradient(135deg, #FFFFFF 0%, #FDF2F8 100%);">
-          <div style="width:110px; height:110px; border-radius:26px; background:#DB2777; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:48px; font-weight:900;">In</div>
-          <div style="font-size: 84px; font-weight: 900;">InShot</div>
-          <div class="ar" style="font-size: 38px; font-weight: 700; color:#BE185D;">سريع وخفيف للموبايل</div>
-        </div>
-
-        <div id="inshot-free-badge" class="rating-stamp" style="left: 1200px; top: 185px; background:#10B981; color:#FFFFFF; font-size:44px; padding:18px 34px; transform: rotate(6deg) scale(0);">
-          100% FREE • مجاني
+      <div id="inshot-card" class="saas-card" style="left: 640px; top: 210px; width: 1080px; height: 590px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 24px; background: linear-gradient(135deg, #FFFFFF 0%, #FDF2F8 100%);">
+        <div style="width:110px; height:110px; border-radius:26px; background:#DB2777; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:48px; font-weight:900;">In</div>
+        <div style="font-size: 84px; font-weight: 900;">InShot</div>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;">
+          <div id="in-chip-1" class="callout-chip ar" style="background:#FDF2F8; color:#BE185D;">⚡ سريع وسلس</div>
+          <div id="in-chip-2" class="callout-chip ar" style="background:#FEF3C7; color:#B45309;">💎 إلا ~5-6 تأثيرات مدفوعة</div>
         </div>
       </div>
 
-      <!-- Part B: CapCut Hard Cut (9.4s - 12.0s) -->
-      <div id="s3-capcut" style="position:absolute; inset:0; display:none;">
-        <!-- Stick figure pointing excitedly -->
-        <svg viewBox="0 0 400 540" style="position:absolute; left: 190px; top: 310px; width: 400px; height: 540px; overflow:visible;">
-          <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
-          <path d="M190 310 L140 490 M190 310 L245 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 220 L115 170" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 215 L335 180" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
-          <circle cx="174" cy="104" r="6" fill="#0F172A"/>
-          <circle cx="210" cy="104" r="6" fill="#0F172A"/>
-          <ellipse cx="192" cy="134" rx="14" ry="10" fill="#0F172A"/>
-        </svg>
-
-        <!-- Speech Bubble: تم في الكومنتات -->
-        <div id="capcut-bubble" class="speech-bubble ar" style="left: 220px; top: 185px; transform-origin: bottom left;">
-          تم في الكومنتات 💬
-        </div>
-
-        <!-- CapCut Card -->
-        <div id="capcut-card" class="saas-card" style="left: 690px; top: 250px; width: 980px; height: 520px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 22px; background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);">
-          <div style="width:110px; height:110px; border-radius:26px; background:#0F172A; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:48px; font-weight:900;">✂️</div>
-          <div style="font-size: 84px; font-weight: 900;">CapCut</div>
-          <!-- AI Icons Row -->
-          <div id="capcut-ai-row" style="display:flex; gap:18px; margin-top:6px;">
-            <div class="saas-pill" style="font-size:24px; padding:10px 22px; background:#EDE9FE; color:#6D28D9;">🤖 AI Auto-Cut</div>
-            <div class="saas-pill" style="font-size:24px; padding:10px 22px; background:#EDE9FE; color:#6D28D9;">✨ AI Captions</div>
-            <div class="saas-pill" style="font-size:24px; padding:10px 22px; background:#EDE9FE; color:#6D28D9;">⚡ Smart BG</div>
-          </div>
-        </div>
-
-        <!-- 8.5/10 Stamp -->
-        <div id="stamp-capcut" class="rating-stamp" style="left: 1420px; top: 185px; background:#7C3AED; color:#FFFFFF; transform: rotate(-6deg) scale(0);">
-          8.5 / 10
-        </div>
+      <div id="inshot-free-badge" class="rating-stamp" style="left: 1320px; top: 145px; background:#10B981; color:#FFFFFF; font-size:42px; padding:18px 34px; transform: rotate(6deg) scale(0);">
+        100% FREE • مجاني
       </div>
     </div>
 
-    <!-- ==================== SCENE 4: HARD TIER (12.0s - 16.5s) ==================== -->
-    <div id="scene-4" class="scene">
+    <!-- ==================== SEG 5: CAPCUT (60.0 - 78.0s) ==================== -->
+    <div id="seg-5" class="seg">
+      <div class="saas-pill" style="position:absolute; left: 90px; top: 70px; background:#F5F3FF;">
+        <span class="tier-dot" style="background:#7C3AED;"></span>
+        <span>MEDIUM TIER</span><span class="ar" style="color:#7C3AED;">• المستوى المتوسط</span>
+      </div>
+
+      <svg id="s5-stick" viewBox="0 0 400 540" style="position:absolute; left: 170px; top: 310px; width: 400px; height: 540px; overflow:visible;">
+        <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
+        <path d="M190 310 L140 490 M190 310 L245 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 220 L115 170" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 215 L335 180" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
+        <circle cx="174" cy="104" r="6" fill="#0F172A"/>
+        <circle cx="210" cy="104" r="6" fill="#0F172A"/>
+        <ellipse cx="192" cy="134" rx="14" ry="10" fill="#0F172A"/>
+      </svg>
+
+      <div id="capcut-bubble" class="speech-bubble ar" style="left: 200px; top: 175px; transform-origin: bottom left;">
+        تم في الكومنتات 💬
+      </div>
+
+      <div id="capcut-card" class="saas-card" style="left: 640px; top: 210px; width: 1080px; height: 590px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 22px; background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);">
+        <div style="display:flex; align-items:center; gap:20px;">
+          <div id="cc-rank-badge" class="saas-pill" style="background:#0F172A; color:#FFFFFF; font-size:28px;">#7 • رقم 7</div>
+          <div id="cc-mod-badge" class="saas-pill ar" style="background:#FEF3C7; color:#92400E; font-size:26px;">🔓 النسخة المعدلة / Mod</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:22px;">
+          <div style="width:96px; height:96px; border-radius:24px; background:#0F172A; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:44px; font-weight:900;">✂️</div>
+          <div style="font-size: 84px; font-weight: 900;">CapCut</div>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
+          <div id="cc-ai-1" class="callout-chip" style="background:#EDE9FE; color:#6D28D9;">🤖 AI Auto-Cut</div>
+          <div id="cc-ai-2" class="callout-chip" style="background:#EDE9FE; color:#6D28D9;">✨ AI Captions</div>
+          <div id="cc-ai-3" class="callout-chip" style="background:#EDE9FE; color:#6D28D9;">⚡ Smart Remove BG</div>
+        </div>
+      </div>
+
+      <div id="stamp-capcut" class="rating-stamp" style="left: 1450px; top: 150px; background:#7C3AED; color:#FFFFFF; transform: rotate(-6deg) scale(0);">8.5 / 10</div>
+    </div>
+
+    <!-- ==================== SEG 6: NODE VIDEO (78.0 - 94.0s) ==================== -->
+    <div id="seg-6" class="seg">
       <div class="saas-pill" style="position:absolute; left: 90px; top: 70px; background:#FEF2F2;">
         <span class="tier-dot" style="background:#EF4444;"></span>
-        <span>HARD TIER</span>
-        <span class="ar" style="color:#DC2626;">• المستوى الصعب</span>
+        <span>HARD TIER</span><span class="ar" style="color:#DC2626;">• المستوى الصعب</span>
       </div>
 
-      <!-- Part A: Node Video Boulder Drop (12.0s - 14.2s) -->
-      <div id="s4-node" style="position:absolute; inset:0;">
-        <!-- Stick figure bracing -->
-        <svg viewBox="0 0 400 540" style="position:absolute; left: 190px; top: 300px; width: 400px; height: 540px; overflow:visible;">
-          <ellipse cx="190" cy="500" rx="95" ry="15" fill="rgba(15,23,42,0.14)" />
-          <path d="M190 310 L130 490 M190 310 L250 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 215 L125 180 L110 135" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 215 L255 180 L270 135" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
-          <circle cx="172" cy="105" r="7" fill="#0F172A"/>
-          <circle cx="210" cy="105" r="7" fill="#0F172A"/>
-          <path d="M174 136 Q190 122 208 136" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
-        </svg>
+      <svg id="s6-stick" viewBox="0 0 400 540" style="position:absolute; left: 170px; top: 300px; width: 400px; height: 540px; overflow:visible;">
+        <ellipse cx="190" cy="500" rx="95" ry="15" fill="rgba(15,23,42,0.14)" />
+        <path d="M190 310 L130 490 M190 310 L250 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 215 L125 180 L110 135" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 215 L255 180 L270 135" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
+        <circle cx="172" cy="105" r="7" fill="#0F172A"/>
+        <circle cx="210" cy="105" r="7" fill="#0F172A"/>
+        <path d="M174 136 Q190 122 208 136" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
 
-        <!-- Impact Crack & Dust -->
-        <svg id="boulder-dust" viewBox="0 0 1100 180" style="position:absolute; left: 630px; top: 730px; width: 1100px; height: 180px; opacity:0;">
-          <path d="M220 90 L380 90 L430 125 L540 85 L650 130 L760 90 L900 90" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <circle cx="180" cy="75" r="28" fill="#CBD5E1"/>
-          <circle cx="135" cy="85" r="20" fill="#E2E8F0"/>
-          <circle cx="940" cy="75" r="28" fill="#CBD5E1"/>
-          <circle cx="985" cy="85" r="20" fill="#E2E8F0"/>
-        </svg>
+      <svg id="boulder-dust" viewBox="0 0 1100 180" style="position:absolute; left: 630px; top: 760px; width: 1100px; height: 180px; opacity:0;">
+        <path d="M220 90 L380 90 L430 125 L540 85 L650 130 L760 90 L900 90" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="180" cy="75" r="28" fill="#CBD5E1"/>
+        <circle cx="940" cy="75" r="28" fill="#CBD5E1"/>
+      </svg>
 
-        <!-- Node Video Card (Boulder) -->
-        <div id="node-card" class="saas-card" style="left: 690px; top: 250px; width: 980px; height: 520px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 22px; background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); color:#FFFFFF;">
-          <div style="width:110px; height:110px; border-radius:26px; background:#38BDF8; border:4px solid #FFFFFF; display:flex; align-items:center; justify-content:center; color:#0F172A; font-size:50px; font-weight:900;">N</div>
-          <div style="font-size: 84px; font-weight: 900;">Node Video</div>
-          <div class="ar" style="font-size: 38px; font-weight: 700; color:#94A3B8;">تقيل وصعب على المبتدئ 🪨</div>
-        </div>
-
-        <div id="stamp-node" class="rating-stamp" style="left: 1440px; top: 185px; background:#FDE68A; color:#92400E; transform: rotate(7deg) scale(0);">
-          6 / 10
+      <div id="node-card" class="saas-card" style="left: 640px; top: 210px; width: 1080px; height: 590px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 24px; background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); color:#FFFFFF;">
+        <div style="width:110px; height:110px; border-radius:26px; background:#38BDF8; border:4px solid #FFFFFF; display:flex; align-items:center; justify-content:center; color:#0F172A; font-size:50px; font-weight:900;">N</div>
+        <div style="font-size: 84px; font-weight: 900;">Node Video</div>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;">
+          <div id="nv-chip-1" class="callout-chip ar" style="background:#334155; color:#F8FAFC; border-color:#94A3B8;">🪨 تقيل جداً / Heavy</div>
+          <div id="nv-chip-2" class="callout-chip ar" style="background:#334155; color:#FCD34D; border-color:#94A3B8;">🐢 بطيء / Slow</div>
         </div>
       </div>
 
-      <!-- Part B: Adobe Premiere (14.2s - 16.5s) -->
-      <div id="s4-premiere" style="position:absolute; inset:0; display:none;">
-        <!-- Stick Figure with Pro Director Cap & Clapperboard -->
-        <svg viewBox="0 0 420 560" style="position:absolute; left: 190px; top: 270px; width: 420px; height: 560px; overflow:visible;">
-          <ellipse cx="190" cy="520" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
-          <path d="M190 330 L145 510 M190 330 L240 510" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 195 L190 335" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 235 L125 280" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 235 L295 230" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <!-- Clapperboard -->
-          <rect x="285" y="185" width="90" height="72" rx="10" fill="#0F172A" stroke="#0F172A" stroke-width="6"/>
-          <path d="M285 205 L375 205" stroke="#FFFFFF" stroke-width="6"/>
-          <path d="M298 185 L312 205 M325 185 L339 205 M352 185 L366 205" stroke="#FFFFFF" stroke-width="6"/>
-          <!-- Head -->
-          <circle cx="190" cy="130" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
-          <!-- Pro Director Cap -->
-          <path d="M132 100 Q190 50 248 100 Z" fill="#7C3AED" stroke="#0F172A" stroke-width="8"/>
-          <path d="M130 100 L275 102" stroke="#0F172A" stroke-width="11" stroke-linecap="round"/>
-          <!-- Confident Sunglasses -->
-          <rect x="155" y="114" width="32" height="18" rx="4" fill="#0F172A"/>
-          <rect x="195" y="114" width="32" height="18" rx="4" fill="#0F172A"/>
-          <line x1="187" y1="122" x2="195" y2="122" stroke="#0F172A" stroke-width="5"/>
-          <path d="M174 152 Q194 164 214 150" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
-        </svg>
-
-        <div id="premiere-card" class="saas-card" style="left: 690px; top: 250px; width: 980px; height: 520px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 22px; background: linear-gradient(135deg, #FFFFFF 0%, #EDE9FE 100%);">
-          <div style="width:110px; height:110px; border-radius:26px; background:#312E81; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#C4B5FD; font-size:50px; font-weight:900;">Pr</div>
-          <div style="font-size: 80px; font-weight: 900;">Adobe Premiere</div>
-          <div class="ar" style="font-size: 38px; font-weight: 700; color:#4338CA;">🎬 احترافي للمخرجين</div>
-        </div>
-
-        <div id="stamp-premiere" class="rating-stamp" style="left: 1440px; top: 185px; background:#DDD6FE; color:#4C1D95; transform: rotate(-7deg) scale(0);">
-          8 / 10
-        </div>
-      </div>
+      <div id="stamp-node" class="rating-stamp" style="left: 1470px; top: 150px; background:#FDE68A; color:#92400E; transform: rotate(7deg) scale(0);">6 / 10</div>
     </div>
 
-    <!-- ==================== SCENE 5: CLIMAX & OUTRO (16.5s - 22.0s) ==================== -->
-    <div id="scene-5" class="scene">
-      <!-- Part A: Alight Motion + #1 Crown over Laptop/PC (16.5s - 19.6s) -->
-      <div id="s5-climax" style="position:absolute; inset:0;">
-        <!-- Neon Motion Lines -->
-        <svg id="neon-lines" viewBox="0 0 1920 1080" style="position:absolute; inset:0; width:1920px; height:1080px; pointer-events:none;">
-          <line x1="80" y1="220" x2="520" y2="220" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
-          <line x1="140" y1="300" x2="460" y2="300" stroke="#06B6D4" stroke-width="8" stroke-linecap="round"/>
-          <line x1="1420" y1="200" x2="1840" y2="200" stroke="#EC4899" stroke-width="10" stroke-linecap="round"/>
-          <line x1="1480" y1="840" x2="1860" y2="840" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
-          <line x1="100" y1="860" x2="540" y2="860" stroke="#06B6D4" stroke-width="8" stroke-linecap="round"/>
-        </svg>
+    <!-- ==================== SEG 7: ADOBE PREMIERE (94.0 - 109.0s) ==================== -->
+    <div id="seg-7" class="seg">
+      <div class="saas-pill" style="position:absolute; left: 90px; top: 70px; background:#FEF2F2;">
+        <span class="tier-dot" style="background:#EF4444;"></span>
+        <span>HARD TIER</span><span class="ar" style="color:#DC2626;">• المستوى الصعب</span>
+      </div>
 
-        <!-- Cheering Stick Figure -->
-        <svg viewBox="0 0 400 540" style="position:absolute; left: 170px; top: 300px; width: 400px; height: 540px; overflow:visible;">
-          <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
-          <path d="M190 310 L140 490 M190 310 L240 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <!-- Arms raised cheering -->
-          <path d="M190 215 L105 130 M190 215 L275 130" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
-          <circle cx="174" cy="102" r="6" fill="#0F172A"/>
-          <circle cx="210" cy="102" r="6" fill="#0F172A"/>
-          <path d="M168 128 Q192 152 216 128" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
-        </svg>
+      <svg id="s7-stick" viewBox="0 0 420 560" style="position:absolute; left: 170px; top: 280px; width: 420px; height: 560px; overflow:visible;">
+        <ellipse cx="190" cy="520" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
+        <path d="M190 330 L145 510 M190 330 L240 510" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 195 L190 335" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 235 L125 280" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 235 L295 230" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <rect x="285" y="185" width="90" height="72" rx="10" fill="#0F172A" stroke="#0F172A" stroke-width="6"/>
+        <path d="M285 205 L375 205" stroke="#FFFFFF" stroke-width="6"/>
+        <path d="M298 185 L312 205 M325 185 L339 205 M352 185 L366 205" stroke="#FFFFFF" stroke-width="6"/>
+        <circle cx="190" cy="130" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
+        <path d="M132 100 Q190 50 248 100 Z" fill="#7C3AED" stroke="#0F172A" stroke-width="8"/>
+        <path d="M130 100 L275 102" stroke="#0F172A" stroke-width="11" stroke-linecap="round"/>
+        <rect x="155" y="114" width="32" height="18" rx="4" fill="#0F172A"/>
+        <rect x="195" y="114" width="32" height="18" rx="4" fill="#0F172A"/>
+        <line x1="187" y1="122" x2="195" y2="122" stroke="#0F172A" stroke-width="5"/>
+        <path d="M174 152 Q194 164 214 150" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
 
-        <!-- Alight Motion Card -->
-        <div id="alight-card" class="saas-card" style="left: 640px; top: 150px; width: 1060px; height: 430px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 18px; background: linear-gradient(135deg, #0F172A 0%, #312E81 100%); color:#FFFFFF; box-shadow: 12px 12px 0px #7C3AED;">
-          <div style="display:flex; align-items:center; gap:24px;">
-            <div style="width:96px; height:96px; border-radius:24px; background:#10B981; border:4px solid #FFFFFF; display:flex; align-items:center; justify-content:center; color:#0F172A; font-size:44px; font-weight:900;">AM</div>
-            <div style="font-size: 80px; font-weight: 900;">Alight Motion</div>
-          </div>
-          <div class="ar" style="font-size: 36px; font-weight: 700; color:#38BDF8;">⚡ موشن جرافيك نيون احترافي</div>
+      <div id="premiere-card" class="saas-card" style="left: 640px; top: 210px; width: 1080px; height: 590px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 24px; background: linear-gradient(135deg, #FFFFFF 0%, #EDE9FE 100%);">
+        <div style="width:110px; height:110px; border-radius:26px; background:#312E81; border:4px solid #0F172A; display:flex; align-items:center; justify-content:center; color:#C4B5FD; font-size:50px; font-weight:900;">Pr</div>
+        <div style="font-size: 80px; font-weight: 900;">Adobe Premiere</div>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;">
+          <div id="pr-chip-1" class="callout-chip ar" style="background:#EDE9FE; color:#4338CA;">🎬 للعمالقة والمحترفين</div>
+          <div id="pr-chip-2" class="callout-chip ar" style="background:#FFFFFF; color:#0F172A;">💻 قوة كاملة Pro</div>
         </div>
+      </div>
 
-        <div id="stamp-alight" class="rating-stamp" style="left: 1480px; top: 115px; background:#10B981; color:#FFFFFF; transform: rotate(-6deg) scale(0);">
-          9 / 10
+      <div id="stamp-premiere" class="rating-stamp" style="left: 1470px; top: 150px; background:#DDD6FE; color:#4C1D95; transform: rotate(-7deg) scale(0);">8 / 10</div>
+    </div>
+
+    <!-- ==================== SEG 8: ALIGHT MOTION (109.0 - 122.0s) ==================== -->
+    <div id="seg-8" class="seg">
+      <svg id="neon-lines" viewBox="0 0 1920 1080" style="position:absolute; inset:0; width:1920px; height:1080px; pointer-events:none;">
+        <line x1="80" y1="220" x2="520" y2="220" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
+        <line x1="140" y1="300" x2="460" y2="300" stroke="#06B6D4" stroke-width="8" stroke-linecap="round"/>
+        <line x1="1420" y1="200" x2="1840" y2="200" stroke="#EC4899" stroke-width="10" stroke-linecap="round"/>
+        <line x1="1480" y1="840" x2="1860" y2="840" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
+        <line x1="100" y1="860" x2="540" y2="860" stroke="#06B6D4" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+
+      <svg id="s8-stick" viewBox="0 0 400 540" style="position:absolute; left: 170px; top: 300px; width: 400px; height: 540px; overflow:visible;">
+        <ellipse cx="190" cy="500" rx="85" ry="14" fill="rgba(15,23,42,0.12)" />
+        <path d="M190 310 L140 490 M190 310 L240 490" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 175 L190 315" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M190 215 L105 130 M190 215 L275 130" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="190" cy="110" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
+        <circle cx="174" cy="102" r="6" fill="#0F172A"/>
+        <circle cx="210" cy="102" r="6" fill="#0F172A"/>
+        <path d="M168 128 Q192 152 216 128" stroke="#0F172A" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
+
+      <div id="alight-card" class="saas-card" style="left: 640px; top: 210px; width: 1080px; height: 590px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: 24px; background: linear-gradient(135deg, #0F172A 0%, #312E81 100%); color:#FFFFFF; box-shadow: 12px 12px 0px #7C3AED;">
+        <div style="display:flex; align-items:center; gap:24px;">
+          <div style="width:104px; height:104px; border-radius:24px; background:#10B981; border:4px solid #FFFFFF; display:flex; align-items:center; justify-content:center; color:#0F172A; font-size:46px; font-weight:900;">AM</div>
+          <div style="font-size: 82px; font-weight: 900;">Alight Motion</div>
         </div>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;">
+          <div id="am-chip-1" class="callout-chip ar" style="background:#1E293B; color:#38BDF8; border-color:#38BDF8;">🔥 أقوى مونتاج موبايل</div>
+          <div id="am-chip-2" class="callout-chip ar" style="background:#1E293B; color:#34D399; border-color:#34D399;">⚡ موشن جرافيك نيون</div>
+        </div>
+      </div>
 
-        <!-- #1 Crown Locked Over Laptop/PC Icon (NO mobile badge) -->
-        <div id="crown-pc-wrap" class="saas-card" style="left: 640px; top: 635px; width: 1060px; height: 320px; display:flex; align-items:center; justify-content:center; gap: 44px; background:#FFFBEB;">
-          <div style="position:relative; width: 190px; height: 190px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            <!-- Crown -->
-            <svg id="gold-crown" viewBox="0 0 120 80" style="position:absolute; top:-18px; left:35px; width:120px; height:80px;">
+      <div id="stamp-alight" class="rating-stamp" style="left: 1470px; top: 150px; background:#10B981; color:#FFFFFF; transform: rotate(-6deg) scale(0);">9 / 10</div>
+    </div>
+
+    <!-- ==================== SEG 9: #1 PC CROWN + OUTRO (122.0 - 136.0s) ==================== -->
+    <div id="seg-9" class="seg">
+      <div id="s9-crown-stage" style="position:absolute; inset:0;">
+        <div id="crown-pc-wrap" class="saas-card" style="left: 360px; top: 230px; width: 1200px; height: 560px; display:flex; align-items:center; justify-content:center; gap: 56px; background:#FFFBEB;">
+          <div style="position:relative; width: 240px; height: 240px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <svg id="gold-crown" viewBox="0 0 120 80" style="position:absolute; top:-20px; left:50px; width:140px; height:92px;">
               <path d="M10 68 L18 22 L42 44 L60 10 L78 44 L102 22 L110 68 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
             </svg>
-            <!-- Laptop/PC SVG Icon -->
-            <svg viewBox="0 0 180 130" style="width:165px; height:120px; margin-top:28px;">
+            <svg viewBox="0 0 180 130" style="width:210px; height:152px; margin-top:40px;">
               <rect x="20" y="12" width="140" height="88" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="8"/>
               <rect x="34" y="24" width="112" height="62" rx="4" fill="#EDE9FE"/>
               <path d="M6 106 L174 106 L162 122 L18 122 Z" fill="#0F172A"/>
             </svg>
           </div>
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div style="font-size: 46px; font-weight: 900; color:#D97706; white-space:nowrap;">#1 KING • PC / LAPTOP</div>
-            <div class="ar" style="font-size: 34px; font-weight: 800; color:#0F172A; white-space:nowrap;">الأفضل على اللابتوب والكمبيوتر 🔒</div>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div style="font-size: 58px; font-weight: 900; color:#D97706; white-space:nowrap;">#1 KING • PC / LAPTOP</div>
+            <div class="ar" style="font-size: 40px; font-weight: 800; color:#0F172A; white-space:nowrap;">للكمبيوتر واللابتوب فقط 🔒</div>
           </div>
         </div>
       </div>
 
-      <!-- Part B: Clean Subscribe & Like Card (19.6s - 22.0s) -->
-      <div id="s5-outro" style="position:absolute; inset:0; display:none;">
+      <div id="s9-outro" style="position:absolute; inset:0; display:none;">
         <div id="outro-card" class="saas-card" style="left: 360px; top: 200px; width: 1200px; height: 640px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 38px; background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);">
           <div style="font-size: 68px; font-weight: 900; text-align:center;">Thanks for Watching!</div>
           <div class="ar" style="font-size: 50px; font-weight: 900; color:#7C3AED; text-align:center;">شكراً للمشاهدة — قولنا رأيك في الكومنتات!</div>
           <div style="display:flex; gap: 36px; margin-top: 12px;">
             <div id="btn-subscribe" class="saas-pill" style="background:#EF4444; color:#FFFFFF; font-size:40px; padding: 22px 48px;">
-              <span>🔔</span>
-              <span>SUBSCRIBE • اشترك</span>
+              <span>🔔</span><span>SUBSCRIBE • اشترك</span>
             </div>
             <div id="btn-like" class="saas-pill" style="background:#7C3AED; color:#FFFFFF; font-size:40px; padding: 22px 48px;">
-              <span>👍</span>
-              <span>LIKE • لايك</span>
+              <span>👍</span><span>LIKE • لايك</span>
             </div>
           </div>
         </div>
 
-        <!-- Waving Stick Figure -->
-        <svg viewBox="0 0 360 480" style="position:absolute; left: 80px; top: 440px; width: 320px; height: 430px; overflow:visible;">
+        <svg id="s9-stick" viewBox="0 0 360 480" style="position:absolute; left: 80px; top: 440px; width: 320px; height: 430px; overflow:visible;">
           <ellipse cx="180" cy="440" rx="75" ry="12" fill="rgba(15,23,42,0.12)" />
           <path d="M180 280 L140 430 M180 280 L220 430" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
           <path d="M180 160 L180 285" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
           <path d="M180 200 L125 245" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path id="outro-wave-arm" d="M180 200 L255 125" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <path d="M180 200 L255 125" stroke="#0F172A" stroke-width="12" stroke-linecap="round" fill="none"/>
           <circle cx="180" cy="100" r="50" fill="#FFFFFF" stroke="#0F172A" stroke-width="12"/>
           <circle cx="165" cy="94" r="5" fill="#0F172A"/>
           <circle cx="198" cy="94" r="5" fill="#0F172A"/>
@@ -608,13 +571,19 @@ const easeOutBack = (t) => {
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 };
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeInCubic = (t) => t * t * t;
 
 function showOnly(id) {
-  for (let i = 1; i <= 5; i++) {
-    const el = document.getElementById('scene-' + i);
-    if (el) el.classList.toggle('active', 'scene-' + i === id);
+  for (let i = 1; i <= 9; i++) {
+    const el = document.getElementById('seg-' + i);
+    if (el) el.classList.toggle('active', 'seg-' + i === id);
   }
+}
+
+function popIn(id, dt, start, dur = 0.32, extra = '') {
+  const p = easeOutBack(clamp((dt - start) / dur));
+  const el = document.getElementById(id);
+  if (el) el.style.transform = `${extra} scale(${clamp(p, 0, 1.08)})`;
 }
 
 window.renderAtTime = function(t) {
@@ -626,172 +595,171 @@ window.renderAtTime = function(t) {
   const cam = document.getElementById('camera');
   let camScale = 1, camX = 0, camY = 0;
 
-  // ==================== SCENE 1: HOOK (0.0 - 18.0s) ====================
-  if (t < 18.0) {
-    showOnly('scene-1');
-    const partA = document.getElementById('s1-partA');
-    const partB = document.getElementById('s1-partB');
-
-    if (t < 8.0) {
-      partA.style.display = 'block';
-      partB.style.display = 'none';
-      // Fast snap zoom at start, then subtle float
-      const z = clamp(t / 0.45);
-      camScale = lerp(1.18, 1.0, easeOutCubic(z));
-      const pStick = easeOutBack(clamp(t / 0.40));
-      const idleBob = t > 0.5 ? Math.sin((t - 0.5) * 2.5) * 6 : 0;
-      document.getElementById('s1-stick').style.transform = `translateY(${lerp(90, 0, pStick) + idleBob}px) scale(${clamp(pStick, 0.5, 1.05)})`;
-      const pSign = easeOutBack(clamp((t - 0.15) / 0.40));
-      document.getElementById('s1-sign').style.transform = `scale(${clamp(pSign, 0, 1.05)})`;
+  // SEG 1: Intro & 3 Tiers (0.0 - 16.0s)
+  if (t < 16.0) {
+    showOnly('seg-1');
+    const pA = document.getElementById('s1-partA');
+    const pB = document.getElementById('s1-partB');
+    if (t < 7.0) {
+      pA.style.display = 'block';
+      pB.style.display = 'none';
+      camScale = lerp(1.18, 1.0, easeOutCubic(clamp(t / 0.45)));
+      const bob = Math.sin(t * 3.0) * 8;
+      const pStick = easeOutBack(clamp(t / 0.38));
+      document.getElementById('s1-stick').style.transform = `translateY(${lerp(90, 0, pStick) + bob}px)`;
+      popIn('s1-sign', t, 0.12, 0.38);
+      popIn('s1-bubble', t, 1.4, 0.32);
+      if (t > 6.4) {
+        camX = lerp(0, -1920, easeInCubic((t - 6.4) / 0.6));
+      }
     } else {
-      partA.style.display = 'none';
-      partB.style.display = 'block';
-      camScale = 1.0;
-      const dt = t - 8.0; // 0..10.0s
+      pA.style.display = 'none';
+      pB.style.display = 'block';
+      const dt = t - 7.0;
       const c1 = easeOutBack(clamp(dt / 0.35));
       const c2 = easeOutBack(clamp((dt - 2.0) / 0.35));
       const c3 = easeOutBack(clamp((dt - 4.0) / 0.35));
-      document.getElementById('tier-col-1').style.transform = `translateY(${lerp(140, 0, c1)}px) scale(${clamp(c1, 0, 1.03)})`;
-      document.getElementById('tier-col-2').style.transform = `translateY(${lerp(140, 0, c2)}px) scale(${clamp(c2, 0, 1.03)})`;
-      document.getElementById('tier-col-3').style.transform = `translateY(${lerp(140, 0, c3)}px) scale(${clamp(c3, 0, 1.03)})`;
+      document.getElementById('tier-col-1').style.transform = `translateY(${lerp(160, 0, c1) + Math.sin(dt * 2) * 4}px)`;
+      document.getElementById('tier-col-2').style.transform = `translateY(${lerp(160, 0, c2) + Math.sin(dt * 2 + 1) * 4}px)`;
+      document.getElementById('tier-col-3').style.transform = `translateY(${lerp(160, 0, c3) + Math.sin(dt * 2 + 2) * 4}px)`;
+      if (dt > 8.3) camScale = lerp(1.0, 1.25, easeInCubic((dt - 8.3) / 0.7));
     }
   }
-  // ==================== SCENE 2: EASY TIER (18.0 - 44.0s) ====================
+  // SEG 2: Shotcut (16.0 - 30.0s)
+  else if (t < 30.0) {
+    showOnly('seg-2');
+    const dt = t - 16.0;
+    document.getElementById('s2-stick').style.transform = `translateY(${Math.sin(dt * 3.2) * 7}px)`;
+    const wob = Math.sin(dt * 7.5) * 2.8;
+    const enterX = lerp(300, 0, easeOutCubic(clamp(dt / 0.35)));
+    document.getElementById('shotcut-card').style.transform = `translateX(${enterX}px) rotate(${wob}deg)`;
+    popIn('sc-chip-1', dt, 2.5);
+    popIn('sc-chip-2', dt, 5.0);
+    popIn('sc-chip-3', dt, 7.5);
+    popIn('stamp-shotcut', dt, 10.0, 0.25, 'rotate(-10deg)');
+    if (dt > 13.4) camX = lerp(0, -1920, easeInCubic((dt - 13.4) / 0.6));
+  }
+  // SEG 3: KineMaster (30.0 - 44.0s)
   else if (t < 44.0) {
-    showOnly('scene-2');
-    const dt = t - 18.0; // 0..26.0s
-    // Whip pan from 0 to -1920 between dt=13.0 (31.0s) and dt=13.5 (31.5s)
-    const panP = easeInOutCubic(clamp((dt - 13.0) / 0.5));
-    const panX = lerp(0, -1920, panP);
-    document.getElementById('s2-pan-track').style.transform = `translateX(${panX}px)`;
-
-    // Shotcut wobble throughout its beat
-    const wob = Math.sin(dt * 8) * 3.0 * (dt < 13.2 ? 1 : 0);
-    document.getElementById('shotcut-card').style.transform = `rotate(${wob}deg)`;
-
-    // 3/10 stamp at dt=8.0 (26.0s)
-    const s1 = easeOutBack(clamp((dt - 8.0) / 0.28));
-    document.getElementById('stamp-shotcut').style.transform = `rotate(-10deg) scale(${clamp(s1, 0, 1.15)})`;
-
-    // KineMaster sparkles pulse
-    const sp = document.querySelectorAll('#km-sparkles .sparkle');
-    sp.forEach((el, idx) => {
+    showOnly('seg-3');
+    const dt = t - 30.0;
+    const enterX = lerp(1920, 0, easeOutCubic(clamp(dt / 0.40)));
+    camX = enterX;
+    document.getElementById('s3-stick').style.transform = `translateY(${Math.sin(dt * 3.5) * 7}px)`;
+    popIn('km-chip-1', dt, 2.2);
+    popIn('km-chip-2', dt, 4.8);
+    popIn('km-chip-3', dt, 7.2);
+    document.querySelectorAll('#km-sparkles .sparkle').forEach((el, idx) => {
       const s = 0.75 + 0.35 * Math.sin(dt * 5 + idx * 1.5);
       el.style.transformBox = 'fill-box';
       el.style.transformOrigin = 'center';
-      el.style.transform = `scale(${s}) rotate(${dt * 30}deg)`;
+      el.style.transform = `scale(${s}) rotate(${dt * 35}deg)`;
     });
-
-    // 4/10 stamp at dt=21.0 (39.0s)
-    const s2 = easeOutBack(clamp((dt - 21.0) / 0.28));
-    document.getElementById('stamp-kinemaster').style.transform = `rotate(8deg) scale(${clamp(s2, 0, 1.15)})`;
+    popIn('stamp-kinemaster', dt, 9.8, 0.25, 'rotate(8deg)');
+    if (dt > 13.4) camY = lerp(0, -1080, easeInCubic((dt - 13.4) / 0.6));
   }
-  // ==================== SCENE 3: MEDIUM TIER (44.0 - 74.0s) ====================
-  else if (t < 74.0) {
-    showOnly('scene-3');
-    const dt = t - 44.0; // 0..30.0s
-    const inshotEl = document.getElementById('s3-inshot');
-    const capcutEl = document.getElementById('s3-capcut');
-
-    if (dt < 13.0) {
-      inshotEl.style.display = 'block';
-      capcutEl.style.display = 'none';
-      const pCard = easeOutBack(clamp(dt / 0.35));
-      document.getElementById('inshot-card').style.transform = `scale(${clamp(pCard, 0, 1.04)})`;
-      const pFree = easeOutBack(clamp((dt - 6.0) / 0.30));
-      document.getElementById('inshot-free-badge').style.transform = `rotate(6deg) scale(${clamp(pFree, 0, 1.1)})`;
-    } else {
-      // Hard cut to CapCut at 57.0s
-      inshotEl.style.display = 'none';
-      capcutEl.style.display = 'block';
-      const cdt = dt - 13.0; // 0..17.0s
-      const pCard = easeOutBack(clamp(cdt / 0.30));
-      document.getElementById('capcut-card').style.transform = `scale(${clamp(pCard, 0, 1.03)})`;
-      const pBub = easeOutBack(clamp((cdt - 4.0) / 0.30));
-      document.getElementById('capcut-bubble').style.transform = `scale(${clamp(pBub, 0, 1.05)})`;
-      const pStamp = easeOutBack(clamp((cdt - 11.0) / 0.28));
-      document.getElementById('stamp-capcut').style.transform = `rotate(-6deg) scale(${clamp(pStamp, 0, 1.12)})`;
+  // SEG 4: InShot (44.0 - 60.0s)
+  else if (t < 60.0) {
+    showOnly('seg-4');
+    const dt = t - 44.0;
+    camY = lerp(1080, 0, easeOutCubic(clamp(dt / 0.40)));
+    document.getElementById('s4-stick').style.transform = `translateY(${Math.sin(dt * 4.0) * 9}px)`;
+    popIn('inshot-card', dt, 0.1, 0.35);
+    popIn('in-chip-1', dt, 3.0);
+    popIn('inshot-free-badge', dt, 5.5, 0.28, 'rotate(6deg)');
+    popIn('in-chip-2', dt, 8.8);
+    if (dt > 15.4) camScale = lerp(1.0, 1.15, easeInCubic((dt - 15.4) / 0.6));
+  }
+  // SEG 5: CapCut (60.0 - 78.0s)
+  else if (t < 78.0) {
+    showOnly('seg-5');
+    const dt = t - 60.0;
+    document.getElementById('s5-stick').style.transform = `translateY(${Math.sin(dt * 4.2) * 8}px)`;
+    popIn('capcut-card', dt, 0.0, 0.30);
+    popIn('cc-rank-badge', dt, 1.5);
+    popIn('capcut-bubble', dt, 3.8);
+    popIn('cc-mod-badge', dt, 5.5);
+    popIn('cc-ai-1', dt, 8.2);
+    popIn('cc-ai-2', dt, 9.8);
+    popIn('cc-ai-3', dt, 11.4);
+    popIn('stamp-capcut', dt, 13.5, 0.26, 'rotate(-6deg)');
+    if (dt > 17.4) camY = lerp(0, 1080, easeInCubic((dt - 17.4) / 0.6));
+  }
+  // SEG 6: Node Video (78.0 - 94.0s)
+  else if (t < 94.0) {
+    showOnly('seg-6');
+    const dt = t - 78.0;
+    const dropP = clamp(dt / 0.45);
+    const y = lerp(-800, 0, dropP * dropP);
+    document.getElementById('node-card').style.transform = `translateY(${y}px)`;
+    if (dt >= 0.45 && dt < 0.85) {
+      camY = Math.sin(dt * 80) * 18 * (1 - (dt - 0.45) / 0.40);
     }
+    document.getElementById('boulder-dust').style.opacity = dt >= 0.45 ? clamp(1 - (dt - 0.45) / 1.8) : 0;
+    document.getElementById('s6-stick').style.transform = `translateY(${Math.sin(dt * 2.5) * 5}px)`;
+    popIn('nv-chip-1', dt, 3.5);
+    popIn('nv-chip-2', dt, 6.5);
+    popIn('stamp-node', dt, 10.5, 0.26, 'rotate(7deg)');
+    if (dt > 15.4) camX = lerp(0, -1920, easeInCubic((dt - 15.4) / 0.6));
   }
-  // ==================== SCENE 4: HARD TIER (74.0 - 106.0s) ====================
-  else if (t < 106.0) {
-    showOnly('scene-4');
-    const dt = t - 74.0; // 0..32.0s
-    const nodeEl = document.getElementById('s4-node');
-    const prEl = document.getElementById('s4-premiere');
-
-    if (dt < 16.0) {
-      nodeEl.style.display = 'block';
-      prEl.style.display = 'none';
-      // Heavy boulder drop (0..0.48s)
-      const dropP = clamp(dt / 0.48);
-      const y = lerp(-750, 0, dropP * dropP);
-      document.getElementById('node-card').style.transform = `translateY(${y}px)`;
-      // Camera shake on impact (0.48..0.88s)
-      if (dt >= 0.48 && dt < 0.88) {
-        const decay = 1 - (dt - 0.48) / 0.40;
-        camY = Math.sin(dt * 80) * 18 * decay;
-      }
-      document.getElementById('boulder-dust').style.opacity = dt >= 0.48 ? clamp(1 - (dt - 0.48) / 1.5) : 0;
-      const pStamp = easeOutBack(clamp((dt - 10.0) / 0.30));
-      document.getElementById('stamp-node').style.transform = `rotate(7deg) scale(${clamp(pStamp, 0, 1.1)})`;
-    } else {
-      // Cut to Adobe Premiere at 90.0s
-      nodeEl.style.display = 'none';
-      prEl.style.display = 'block';
-      const pdt = dt - 16.0; // 0..16.0s
-      const pCard = easeOutBack(clamp(pdt / 0.32));
-      document.getElementById('premiere-card').style.transform = `scale(${clamp(pCard, 0, 1.03)})`;
-      const pStamp = easeOutBack(clamp((pdt - 10.0) / 0.28));
-      document.getElementById('stamp-premiere').style.transform = `rotate(-7deg) scale(${clamp(pStamp, 0, 1.12)})`;
-    }
+  // SEG 7: Adobe Premiere (94.0 - 109.0s)
+  else if (t < 109.0) {
+    showOnly('seg-7');
+    const dt = t - 94.0;
+    camX = lerp(1920, 0, easeOutCubic(clamp(dt / 0.40)));
+    document.getElementById('s7-stick').style.transform = `translateY(${Math.sin(dt * 3.0) * 6}px)`;
+    popIn('premiere-card', dt, 0.1, 0.35);
+    popIn('pr-chip-1', dt, 3.5);
+    popIn('pr-chip-2', dt, 6.8);
+    popIn('stamp-premiere', dt, 10.2, 0.26, 'rotate(-7deg)');
+    if (dt > 14.4) camX = lerp(0, -1920, easeInCubic((dt - 14.4) / 0.6));
   }
-  // ==================== SCENE 5: CLIMAX & OUTRO (106.0 - 136.0s) ====================
+  // SEG 8: Alight Motion (109.0 - 122.0s)
+  else if (t < 122.0) {
+    showOnly('seg-8');
+    const dt = t - 109.0;
+    camX = lerp(1920, 0, easeOutCubic(clamp(dt / 0.35)));
+    document.getElementById('s8-stick').style.transform = `translateY(${Math.sin(dt * 5.0) * 10}px)`;
+    popIn('alight-card', dt, 0.1, 0.32);
+    popIn('am-chip-1', dt, 2.8);
+    popIn('am-chip-2', dt, 5.5);
+    popIn('stamp-alight', dt, 8.2, 0.25, 'rotate(-6deg)');
+    if (dt > 12.4) camScale = lerp(1.0, 1.25, easeInCubic((dt - 12.4) / 0.6));
+  }
+  // SEG 9: #1 PC Crown + Subscribe & Like Outro (122.0 - 136.0s)
   else {
-    showOnly('scene-5');
-    const dt = t - 106.0; // 0..30.0s
-    const climaxEl = document.getElementById('s5-climax');
-    const outroEl = document.getElementById('s5-outro');
-
-    if (dt < 18.0) {
-      climaxEl.style.display = 'block';
-      outroEl.style.display = 'none';
-      const pAlight = easeOutBack(clamp(dt / 0.32));
-      document.getElementById('alight-card').style.transform = `scale(${clamp(pAlight, 0, 1.03)})`;
-      const pStamp = easeOutBack(clamp((dt - 6.0) / 0.28));
-      document.getElementById('stamp-alight').style.transform = `rotate(-6deg) scale(${clamp(pStamp, 0, 1.12)})`;
-
-      // #1 Crown over Laptop/PC reveal at dt=10.0s (116.0s)
-      const pCrownWrap = easeOutBack(clamp((dt - 10.0) / 0.38));
-      document.getElementById('crown-pc-wrap').style.transform = `translateY(${lerp(100, 0, pCrownWrap)}px) scale(${clamp(pCrownWrap, 0, 1.04)})`;
-      const pCrown = easeOutBack(clamp((dt - 11.2) / 0.32));
-      document.getElementById('gold-crown').style.transform = `translateY(${lerp(-40, 0, pCrown)}px) scale(${clamp(pCrown, 0, 1.1)})`;
+    showOnly('seg-9');
+    const dt = t - 122.0; // 0..14.0s
+    const crownStage = document.getElementById('s9-crown-stage');
+    const outroStage = document.getElementById('s9-outro');
+    if (dt < 7.0) {
+      crownStage.style.display = 'block';
+      outroStage.style.display = 'none';
+      popIn('crown-pc-wrap', dt, 0.0, 0.35);
+      const pCrown = easeOutBack(clamp((dt - 0.8) / 0.35));
+      document.getElementById('gold-crown').style.transform = `translateY(${lerp(-60, 0, pCrown)}px) scale(${clamp(pCrown, 0, 1.1)})`;
+      if (dt > 6.4) camX = lerp(0, -1920, easeInCubic((dt - 6.4) / 0.6));
     } else {
-      // Clean Subscribe & Like card (124.0s - 136.0s)
-      climaxEl.style.display = 'none';
-      outroEl.style.display = 'block';
-      const odt = dt - 18.0; // 0..12.0s
-      const pOut = easeOutBack(clamp(odt / 0.35));
-      document.getElementById('outro-card').style.transform = `scale(${clamp(pOut, 0, 1.02)})`;
-      // Pulse Subscribe & Like buttons
-      const pulse = 1 + 0.05 * Math.sin(odt * 5);
-      document.getElementById('btn-subscribe').style.transform = `scale(${pulse})`;
-      document.getElementById('btn-like').style.transform = `scale(${1 + 0.05 * Math.sin(odt * 5 + 1.5)})`;
+      crownStage.style.display = 'none';
+      outroStage.style.display = 'block';
+      const odt = dt - 7.0;
+      camX = lerp(1920, 0, easeOutCubic(clamp(odt / 0.40)));
+      popIn('outro-card', odt, 0.1, 0.35);
+      document.getElementById('s9-stick').style.transform = `translateY(${Math.sin(odt * 4.0) * 8}px)`;
+      document.getElementById('btn-subscribe').style.transform = `scale(${1 + 0.06 * Math.sin(odt * 5)})`;
+      document.getElementById('btn-like').style.transform = `scale(${1 + 0.06 * Math.sin(odt * 5 + 1.5)})`;
     }
   }
 
   cam.style.transform = `translate(${camX}px, ${camY}px) scale(${camScale})`;
 };
 
-// Render mode check
 const params = new URLSearchParams(window.location.search);
 if (params.get('render') === '1') {
   document.getElementById('preview-ui').style.display = 'none';
   window.renderAtTime(0);
 } else {
-  let playing = true;
-  let curT = 0;
-  let lastTs = performance.now();
+  let playing = true, curT = 0, lastTs = performance.now();
   function loop(now) {
     if (playing) {
       curT += (now - lastTs) / 1000;
